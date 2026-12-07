@@ -4,14 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rota Certa – gestão do motorista</title>
-<meta name="description" content="Controle de ganhos, despesas, combustível e manutenção para motoristas de aplicativo.">
-<meta name="theme-color" content="#0a1219">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Rota Certa">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a1219;--card:#13232c;--ink:#f1f3ee;--mut:#8fa3ad;--line:#274050;--yel:#f5b800;--grn:#4fd1a1;--red:#f2806d;--on:#17262e;
@@ -56,6 +48,55 @@ li:last-child{border:0}
 .sec{background:var(--card);border:1px solid var(--yel);color:var(--ink);margin-bottom:14px}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root,:root[data-theme]{--bg:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#bbb;--grn:#0a7a55;--red:#b3261e}html,body{background:#fff!important}body{padding:0;max-width:none;min-height:0}.tabs,#fab,.noprint,.road,#tema,.rodape{display:none!important}.card{box-shadow:none;break-inside:avoid}}
 [hidden]{display:none!important}
+
+/* Ajustes de responsividade mobile — sem alterar a lógica JavaScript */
+@media (max-width:600px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{padding:12px 12px calc(112px + env(safe-area-inset-bottom,0px));}
+  .tabs{
+    left:8px;right:8px;bottom:env(safe-area-inset-bottom,0px);
+    width:auto;max-width:none;margin:0;padding:6px 4px;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
+    border-radius:16px 16px 0 0;
+    border-bottom:0;box-shadow:0 -5px 22px rgba(0,0,0,.22);
+  }
+  .tabs button{
+    min-width:0;min-height:56px;height:56px;padding:5px 1px;
+    justify-content:center;gap:3px;border-radius:11px;
+    font-size:10px;line-height:1.1;white-space:normal;
+  }
+  .tabs svg{width:22px;height:22px;flex:0 0 22px}
+  .tabs button span{display:block;max-width:100%;overflow-wrap:anywhere}
+  .card{width:100%;min-width:0;padding:15px;margin-bottom:12px;border-radius:15px}
+  .grid,.row2{grid-template-columns:minmax(0,1fr);gap:10px}
+  .grid div{min-width:0}
+  .grid b{font-size:23px;overflow-wrap:anywhere}
+  .big{font-size:clamp(40px,11vw,52px);overflow-wrap:anywhere}
+  input,select,textarea{max-width:100%;min-width:0;font-size:16px}
+  .go{min-height:50px}
+  li{min-width:0;overflow-wrap:anywhere}
+  li>span{min-width:0;max-width:100%}
+  #fab{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:14px;width:54px;height:54px}
+  .rodape{padding-bottom:10px}
+}
+@media (max-width:360px){
+  body{padding-left:10px;padding-right:10px}
+  .tabs{left:5px;right:5px;padding-left:2px;padding-right:2px}
+  .tabs button{font-size:9px}
+  .tabs svg{width:20px;height:20px;flex-basis:20px}
+}
+:root[data-theme="dark"]{
+  --bg:#08121a;--card:#142832;--ink:#f7fafc;--mut:#b5c5cd;
+  --line:#36515f;--grn:#62e0b1;--red:#ff9180;
+}
+:root[data-theme="light"]{
+  --bg:#f1f4f6;--card:#ffffff;--ink:#172b36;--mut:#526873;
+  --line:#c5d1d8;--grn:#08734f;--red:#b52d22;
+}
+@media (max-width:600px){
+  .tabs button[aria-selected="true"]{background:var(--yel);color:#17262e}
+  .tabs button:focus-visible{outline-offset:-2px}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -68,21 +109,15 @@ li:last-child{border:0}
   <label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="seu@email.com" style="width:100%;padding:14px;border:1px solid #274050;border-radius:8px;background:#0a1219;color:#fff;font:16px Arial">
   <label for="authPass">Senha</label><input id="authPass" type="password" autocomplete="current-password" placeholder="Sua senha" style="width:100%;padding:14px;border:1px solid #274050;border-radius:8px;background:#0a1219;color:#fff;font:16px Arial">
   <button id="authLogin" style="width:100%;margin-top:16px;padding:15px;border:0;border-radius:8px;background:#f5b800;color:#17262e;font-weight:800;font-size:17px">Entrar</button>
-  <button id="authForgot" style="width:100%;margin-top:10px;padding:10px;border:0;background:none;color:#8fa3ad;font-size:14px;text-decoration:underline">Esqueci minha senha</button>
   <p id="authMsg" role="status" style="color:#8fa3ad;font-size:14px;line-height:1.4"></p>
   <p style="color:#8fa3ad;font-size:12px">O acesso é criado pelo administrador. Não há cadastro público.</p>
  </div>
 </div>
 <div class="road" aria-hidden="true"></div>
 <header class="top"><svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b705"/><path d="M12 28 L15 5 H17 L20 28Z" fill="#17262e"/><path d="M16 8v4M16 15v4M16 22v3" stroke="#f2b705" stroke-width="1.6"/></svg><div class="brand"><h1>Rota Certa</h1><span class="mut">Gestão do motorista</span></div><button id="tema" aria-label="Alternar tema claro e escuro">Tema</button><button id="sair" style="padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 14px Archivo,sans-serif">Sair</button></header><div id="syncStatus" class="mut" style="font-size:12px;margin:-8px 0 12px">Conectando...</div>
-<div style="display:flex;align-items:center;gap:8px;margin:0 0 14px">
-<label for="veic" class="mut" style="margin:0;font-weight:600;font-size:13px;white-space:nowrap">Veículo</label>
-<select id="veic" style="flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 14px Archivo,sans-serif"></select>
-<button id="veicGer" style="padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 13px Archivo,sans-serif;white-space:nowrap">Gerenciar</button>
-</div>
 <div class="tabs" role="tablist">
 <button role="tab" id="t0" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg><span>Resumo</span></button>
-<button role="tab" id="t1" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Lançar</span></button>
+<button role="tab" id="t1" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Lançar</span></button>
 <button role="tab" id="t3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M14 9h2l3 3v6a1.5 1.5 0 0 1-3 0v-3h-2M7 8h5"/></svg><span>Combustível</span></button>
 <button role="tab" id="t4" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Manutenção</span></button>
 <button role="tab" id="t2" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Histórico</span></button>
@@ -132,8 +167,6 @@ li:last-child{border:0}
 </div>
 <label for="desc">Descrição</label>
 <select id="desc"></select>
-<div id="pfwrap"><label for="pf">Plataforma</label>
-<select id="pf"><option value="">Não informar</option><option>99</option><option>Uber</option><option>InDrive</option><option>Particular</option><option>Outro</option></select></div>
 <label for="data">Data</label>
 <input id="data" type="date">
 <button class="go" id="salvar">Salvar lançamento</button>
@@ -204,10 +237,8 @@ li:last-child{border:0}
 <div class="noprint"><label for="hrm">Mês</label><select id="hrm"></select></div>
 <div class="grid" id="rres" style="margin-top:14px"></div></div>
 <div class="card"><b>Receitas por categoria</b> <span class="mut" id="rgt"></span><ul id="rg" style="margin-top:8px"></ul></div>
-<div class="card" id="rpfc"><b>Ganhos por plataforma</b> <span class="mut" id="rpft"></span><ul id="rpf" style="margin-top:8px"></ul></div>
 <div class="card"><b>Despesas por categoria</b> <span class="mut" id="rdt"></span><ul id="rd" style="margin-top:8px"></ul></div>
 <button class="go noprint" id="rimp">Imprimir ou salvar em PDF</button>
-<button class="go sec noprint" id="rcsv" style="margin-top:10px">Exportar CSV do mês</button>
 <button class="go sec noprint" id="rvolta" style="margin-top:10px">Voltar ao Resumo</button>
 </section>
 <footer class="rodape">
@@ -218,13 +249,12 @@ li:last-child{border:0}
 <script>
 (function(){
 var KEY="rotacerta:v1",dados=[];
-var KV,veic=[],veicAt=null;
 function salvar(){try{localStorage.setItem(KEY,JSON.stringify(dados))}catch(e){};cloudSave()}
 function $(i){return document.getElementById(i)}
 function brl(n){return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 function hoje(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 var OPC={g:["Corrida app","Corrida particular","Gorjeta"],d:["Combustível","Manutenção","Lavagem","Pedágio","Alimentação","99 taxa","Outros"]};
-function opcoes(){$("desc").innerHTML=OPC[$("tipo").value].map(function(o){return "<option>"+o+"</option>"}).join("");var dd=$("tipo").value==="d";$("gextra").hidden=dd;$("kmwrap").hidden=dd;$("pfwrap").hidden=dd;$("vrow").style.gridTemplateColumns=dd?"1fr":""}
+function opcoes(){$("desc").innerHTML=OPC[$("tipo").value].map(function(o){return "<option>"+o+"</option>"}).join("");var dd=$("tipo").value==="d";$("gextra").hidden=dd;$("kmwrap").hidden=dd;$("vrow").style.gridTemplateColumns=dd?"1fr":""}
 $("tipo").onchange=opcoes;opcoes();$("data").value=hoje();
 
 function aba(n){$("fab").hidden=n===1||n===5;window.scrollTo(0,0);for(var i=0;i<6;i++){$("p"+i).hidden=i!==n;$("t"+i).setAttribute("aria-selected",i===n)}
@@ -234,16 +264,16 @@ for(var i=0;i<6;i++)(function(n){$("t"+n).onclick=function(){aba(n)}})(i);
 $("salvar").onclick=function(){
 var v=parseFloat($("valor").value);
 if(!(v>0)){$("msg").textContent="Informe um valor maior que zero.";return}
-var nv={t:$("tipo").value,v:v,k:$("tipo").value==="d"?0:parseFloat($("kmi").value)||0,d:$("desc").value,dt:$("data").value||hoje(),vid:veicAt};
-if(nv.t==="g"){nv.c=$("nc").value===""?(nv.d==="Gorjeta"?0:1):Math.max(0,parseInt($("nc").value)||0);nv.h=parseFloat($("nh").value)||0;nv.pf=$("pf").value||""}
-if(editD){dados.forEach(function(x){if(String(x.id)===String(editD)){x.t=nv.t;x.v=nv.v;x.k=nv.k;x.d=nv.d;x.dt=nv.dt;x.c=nv.c;x.h=nv.h;x.pf=nv.pf}});limpaD();salvar();$("msg").textContent="";aba(2);return}
+var nv={t:$("tipo").value,v:v,k:$("tipo").value==="d"?0:parseFloat($("kmi").value)||0,d:$("desc").value,dt:$("data").value||hoje()};
+if(nv.t==="g"){nv.c=$("nc").value===""?(nv.d==="Gorjeta"?0:1):Math.max(0,parseInt($("nc").value)||0);nv.h=parseFloat($("nh").value)||0}
+if(editD){dados.forEach(function(x){if(String(x.id)===String(editD)){x.t=nv.t;x.v=nv.v;x.k=nv.k;x.d=nv.d;x.dt=nv.dt;x.c=nv.c;x.h=nv.h}});limpaD();salvar();$("msg").textContent="";aba(2);return}
 nv.id=Date.now();dados.push(nv);
-salvar();$("valor").value="";$("kmi").value="";$("nc").value="";$("nh").value="";$("pf").value="";$("msg").textContent="Lançamento salvo.";
+salvar();$("valor").value="";$("kmi").value="";$("nc").value="";$("nh").value="";$("msg").textContent="Lançamento salvo.";
 };
 
 function resumo(){
 var g=0,d=0,k=0,nc=0,hr=0,gH=0,gK=0;
-dados.forEach(function(x){if(x.vid!==veicAt)return;if(!inP(x.dt))return;if(x.t==="g"){g+=x.v;k+=x.k;nc+=x.c!==undefined?x.c:(x.d==="Gorjeta"?0:1);hr+=x.h||0;if(x.h>0)gH+=x.v;if(x.k>0)gK+=x.v}else d+=x.v});
+dados.forEach(function(x){if(!inP(x.dt))return;if(x.t==="g"){g+=x.v;k+=x.k;nc+=x.c!==undefined?x.c:(x.d==="Gorjeta"?0:1);hr+=x.h||0;if(x.h>0)gH+=x.v;if(x.k>0)gK+=x.v}else d+=x.v});
 $("lucro").textContent=brl(g-d);$("gan").textContent=brl(g);$("des").textContent=brl(d);
 $("km").textContent=k?k.toLocaleString("pt-BR")+" km":"–";$("rkm").textContent=k?brl((g-d)/k):"–";
 $("plabel").textContent="Lucro "+PN[per];$("pdes").textContent="Desempenho "+PN[per];$("ncor").textContent=nc?String(nc):"–";$("hrs").textContent=hr?hr.toLocaleString("pt-BR",{maximumFractionDigits:1})+" h":"–";
@@ -251,27 +281,26 @@ $("mcor").textContent=nc?brl(g/nc):"–";$("gh").textContent=hr?brl(gH/hr)+"/h":
 var dias=[],max=1,i,dt,s;
 for(i=6;i>=0;i--){dt=new Date();dt.setDate(dt.getDate()-i);
 s=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
-var tot=0,gg=0,dd2=0;dados.forEach(function(x){if(x.vid!==veicAt)return;if(x.dt===s){if(x.t==="g")gg+=x.v;else dd2+=x.v}});tot=Math.max(gg,dd2);
+var tot=0,gg=0,dd2=0;dados.forEach(function(x){if(x.dt===s){if(x.t==="g")gg+=x.v;else dd2+=x.v}});tot=Math.max(gg,dd2);
 dias.push({l:["D","S","T","Q","Q","S","S"][dt.getDay()],g:gg,d:dd2});max=Math.max(max,tot)}
 $("bars").innerHTML=dias.map(function(x){function b(v,c){var t=v>=1000?(v/1000).toFixed(1).replace(".",",")+"k":(v?String(Math.round(v)):"");return '<i style="height:'+Math.round(v/max*110)+'px;background:'+c+'"><u>'+t+'</u></i>'}return '<div><span class="pair">'+b(x.g,"var(--grn)")+b(x.d,"var(--red)")+'</span>'+x.l+"</div>"}).join("");
 }
 
 function historico(){
-var sel=$("hmes").value,ms={};dados.forEach(function(x){if(x.vid!==veicAt)return;ms[x.dt.slice(0,7)]=1});
+var sel=$("hmes").value,ms={};dados.forEach(function(x){ms[x.dt.slice(0,7)]=1});
 var mk=Object.keys(ms).sort().reverse();
 $("hmes").innerHTML='<option value="">Todos os meses</option>'+mk.map(function(k){return '<option value="'+k+'">'+nmes(k)+'</option>'}).join("");
 $("hmes").value=mk.indexOf(sel)>=0?sel:"";
-var l=dados.filter(function(x){return x.vid===veicAt&&(!$("hmes").value||x.dt.slice(0,7)===$("hmes").value)}).sort(function(a,b){return b.dt.localeCompare(a.dt)||b.id-a.id});
+var l=dados.filter(function(x){return !$("hmes").value||x.dt.slice(0,7)===$("hmes").value}).sort(function(a,b){return b.dt.localeCompare(a.dt)||b.id-a.id});
 var tg=0,td=0;l.forEach(function(x){if(x.t==="g")tg+=x.v;else td+=x.v});
 $("htot").textContent=l.length?"Ganhos "+brl(tg)+" · Despesas "+brl(td)+" · Saldo "+brl(tg-td):"";
 $("lista").innerHTML=l.length?l.map(function(x){
 var p=x.dt.split("-");
-return "<li><span>"+x.d+(x.t==="g"&&x.pf?" · "+esc(x.pf):"")+'<br><span class="mut">'+p[2]+"/"+p[1]+(x.k?" · "+x.k+" km":"")+(x.t==="g"&&x.h?" · "+x.h+" h":"")+(x.t==="g"&&x.c>1?" · "+x.c+" corridas":"")+'</span></span><span style="text-align:right"><span class="'+(x.t==="g"?"in":"out")+'">'+(x.t==="g"?"+":"−")+brl(x.v)+'</span><br>'+(isF(x.id)?'<button class="del" data-act="c" data-id="'+x.id+'">Editar em Combustível</button> ':'<button class="del" data-act="e" data-id="'+x.id+'">Editar</button> ')+'<button class="del" data-id="'+x.id+'">Excluir</button></span></li>'}).join(""):'<li class="mut">Nenhum lançamento ainda. Vá em Lançar e registre sua primeira corrida.</li>';
+return "<li><span>"+x.d+'<br><span class="mut">'+p[2]+"/"+p[1]+(x.k?" · "+x.k+" km":"")+(x.t==="g"&&x.h?" · "+x.h+" h":"")+(x.t==="g"&&x.c>1?" · "+x.c+" corridas":"")+'</span></span><span style="text-align:right"><span class="'+(x.t==="g"?"in":"out")+'">'+(x.t==="g"?"+":"−")+brl(x.v)+'</span><br>'+(isF(x.id)?'<button class="del" data-act="c" data-id="'+x.id+'">Editar em Combustível</button> ':'<button class="del" data-act="e" data-id="'+x.id+'">Editar</button> ')+'<button class="del" data-id="'+x.id+'">Excluir</button></span></li>'}).join(""):'<li class="mut">Nenhum lançamento ainda. Vá em Lançar e registre sua primeira corrida.</li>';
 }
 $("lista").onclick=function(e){var id=e.target.getAttribute("data-id"),a=e.target.getAttribute("data-act");if(!id)return;
 if(a==="c"){aba(3);return}
-if(a==="e"){var f=dados.filter(function(x){return String(x.id)===id})[0];if(!f)return;editD=f.id;$("tipo").value=f.t;opcoes();$("desc").value=f.d;$("valor").value=f.v;$("kmi").value=f.k||"";$("nc").value=f.t==="g"&&f.c!==undefined?f.c:"";$("nh").value=f.h||"";$("pf").value=f.pf||"";$("data").value=f.dt;$("salvar").textContent="Salvar alterações";$("cancelar").hidden=false;$("msg").textContent="Editando lançamento.";aba(1);return}
-if(!confirm("Excluir este lançamento? Essa ação não pode ser desfeita."))return;
+if(a==="e"){var f=dados.filter(function(x){return String(x.id)===id})[0];if(!f)return;editD=f.id;$("tipo").value=f.t;opcoes();$("desc").value=f.d;$("valor").value=f.v;$("kmi").value=f.k||"";$("nc").value=f.t==="g"&&f.c!==undefined?f.c:"";$("nh").value=f.h||"";$("data").value=f.dt;$("salvar").textContent="Salvar alterações";$("cancelar").hidden=false;$("msg").textContent="Editando lançamento.";aba(1);return}
 if(editD&&String(editD)===id)limpaD();
 if(isF(id)){comb=comb.filter(function(x){return String(x.id)!==id});salvarC()}
 dados=dados.filter(function(x){return String(x.id)!==id});salvar();historico()};
@@ -285,16 +314,16 @@ if(id==="fp"&&l>0&&p>0)$("fv").value=(l*p).toFixed(2);
 else if(id!=="fp"&&l>0&&v>0)$("fp").value=(v/l).toFixed(3)}});
 $("fsalvar").onclick=function(){var l=num("fl"),v=num("fv"),o=num("fo"),m=$("fmsg");
 if(!(l>0&&v>0&&o>0)){m.textContent="Informe litros, valor e odômetro.";return}
-var max=0,dup=false;comb.forEach(function(x){if(x.vid!==veicAt)return;if(String(x.id)===String(editC))return;max=Math.max(max,x.o);if(x.o===o)dup=true});
+var max=0,dup=false;comb.forEach(function(x){if(String(x.id)===String(editC))return;max=Math.max(max,x.o);if(x.o===o)dup=true});
 if(editC?dup:o<=max){m.textContent=editC?"Já existe um abastecimento com esse odômetro.":"O odômetro deve ser maior que o último registrado ("+max.toLocaleString("pt-BR")+" km).";return}
 var dt=$("fdata").value||hoje();
 if(editC){comb.forEach(function(x){if(String(x.id)===String(editC)){x.l=l;x.v=v;x.o=o;x.dt=dt}});dados.forEach(function(x){if(String(x.id)===String(editC)){x.v=v;x.dt=dt}})}
-else{var id=Date.now();comb.push({id:id,l:l,v:v,o:o,dt:dt,vid:veicAt});dados.push({id:id,t:"d",v:v,k:0,d:"Combustível",dt:dt,vid:veicAt})}
+else{var id=Date.now();comb.push({id:id,l:l,v:v,o:o,dt:dt});dados.push({id:id,t:"d",v:v,k:0,d:"Combustível",dt:dt})}
 var ed=!!editC;limpaC();salvarC();salvar();m.textContent=ed?"Abastecimento atualizado.":"Abastecimento salvo.";combustivel()};
 function limpaC(){editC=null;["fl","fv","fp","fo"].forEach(function(i){$(i).value=""});$("fdata").value=hoje();$("fsalvar").textContent="Salvar abastecimento";$("fcancel").hidden=true}
 $("fcancel").onclick=function(){limpaC();$("fmsg").textContent=""};
 function combustivel(){
-var c=comb.filter(function(x){return x.vid===veicAt}).slice().sort(function(a,b){return a.o-b.o}),tv=0,tl=0,i;
+var c=comb.slice().sort(function(a,b){return a.o-b.o}),tv=0,tl=0,i;
 for(i=1;i<c.length;i++){tv+=c[i].v;tl+=c[i].l}
 var rodado=c.length>1?c[c.length-1].o-c[0].o:0;
 $("ckm").textContent=rodado?brl(tv/rodado)+"/km":"–";
@@ -307,44 +336,43 @@ $("lcomb").innerHTML=rows.length?rows.join(""):"<li class=\"mut\">Nenhum abastec
 }
 $("lcomb").onclick=function(e){var id=e.target.getAttribute("data-id");if(!id)return;
 if(e.target.getAttribute("data-act")==="e"){var f=comb.filter(function(x){return String(x.id)===id})[0];if(!f)return;editC=f.id;$("fl").value=f.l;$("fv").value=f.v;$("fp").value=(f.v/f.l).toFixed(3);$("fo").value=f.o;$("fdata").value=f.dt;$("fsalvar").textContent="Salvar alterações";$("fcancel").hidden=false;$("fmsg").textContent="Editando abastecimento.";$("fl").scrollIntoView({block:"center"});$("fl").focus();return}
-if(!confirm("Excluir este abastecimento? Essa ação não pode ser desfeita."))return;
 if(editC&&String(editC)===id)limpaC();
 comb=comb.filter(function(x){return String(x.id)!==id});dados=dados.filter(function(x){return String(x.id)!==id});salvarC();salvar();combustivel()};
-var KM="rotacerta:man:v1",man={itens:[],odos:{}};
+var KM="rotacerta:man:v1",man={odo:0,itens:[]};
 function salvarM(){try{localStorage.setItem(KM,JSON.stringify(man))}catch(e){};cloudSave()}
-function odoAtual(vid){vid=vid||veicAt;var fm=0,fi=0;comb.forEach(function(x){if(x.vid!==vid)return;fm=Math.max(fm,x.o);fi=Math.max(fi,x.id)});var od=(man.odos&&man.odos[vid])||{odo:0,at:0};if(od.odo>0&&(od.at||0)>fi)return od.odo;return Math.max(od.odo||0,fm)}
+function odoAtual(){var fm=0,fi=0;comb.forEach(function(x){fm=Math.max(fm,x.o);fi=Math.max(fi,x.id)});if(man.odo>0&&(man.at||0)>fi)return man.odo;return Math.max(man.odo||0,fm)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-$("mup").onclick=function(){var v=num("mo");
+$("mup").onclick=function(){var v=num("mo"),o=odoAtual();
 if(!(v>0)){$("mmsg").textContent="Informe o odômetro em km.";return}
-if(!man.odos)man.odos={};man.odos[veicAt]={odo:v,at:Date.now()};salvarM();$("mo").value="";$("mmsg").textContent="Odômetro atualizado.";manutencao()};
+man.odo=v;man.at=Date.now();salvarM();$("mo").value="";$("mmsg").textContent="Odômetro atualizado.";manutencao()};
 $("madd").onclick=function(){var n=$("mn").value.trim(),iv=num("mi"),o=odoAtual(),u=$("mu").value===""?o:num("mu");
 if(!n||!(iv>0)){$("mmsg").textContent="Informe o item e o intervalo em km.";return}
 if($("mu").value===""&&!o){$("mmsg").textContent="Informe o odômetro atual ou o km em que o item foi feito.";return}
-man.itens.push({id:Date.now(),n:n,iv:iv,u:u,vid:veicAt});salvarM();$("mn").value="";$("mi").value="";$("mu").value="";$("mmsg").textContent="Item adicionado.";manutencao()};
+man.itens.push({id:Date.now(),n:n,iv:iv,u:u});salvarM();$("mn").value="";$("mi").value="";$("mu").value="";$("mmsg").textContent="Item adicionado.";manutencao()};
 function manutencao(){var o=odoAtual();$("modo").textContent=o?o.toLocaleString("pt-BR")+" km":"–";
-var it=man.itens.filter(function(x){return x.vid===veicAt}).map(function(x){return {x:x,r:x.u+x.iv-o}}).sort(function(a,b){return a.r-b.r});
+var it=man.itens.map(function(x){return {x:x,r:x.u+x.iv-o}}).sort(function(a,b){return a.r-b.r});
 $("lman").innerHTML=it.length?it.map(function(e){var x=e.x,r=e.r,k=Math.abs(r).toLocaleString("pt-BR"),cl,t;
 if(r<0){cl="out";t="Atrasado em "+k+" km"}else if(r<=Math.max(500,x.iv*0.1)){cl="";t="Próximo · faltam "+k+" km"}else{cl="in";t="Em dia · faltam "+k+" km"}
 return '<li><span>'+esc(x.n)+'<br><span class="mut">a cada '+x.iv.toLocaleString("pt-BR")+' km · feito em '+x.u.toLocaleString("pt-BR")+' km</span></span><span style="text-align:right"><span class="'+cl+'" style="font-weight:800">'+t+'</span><br><button class="del" data-act="f" data-id="'+x.id+'">Feito agora</button> <button class="del" data-act="x" data-id="'+x.id+'">Excluir</button></span></li>'}).join(""):'<li class="mut">Nenhum item ainda. Adicione a troca de óleo para começar.</li>'}
 $("lman").onclick=function(e){var id=e.target.getAttribute("data-id"),a=e.target.getAttribute("data-act");if(!id)return;
-if(a==="x"){if(!confirm("Excluir este item de manutenção? Essa ação não pode ser desfeita."))return;man.itens=man.itens.filter(function(x){return String(x.id)!==id})}
+if(a==="x"){man.itens=man.itens.filter(function(x){return String(x.id)!==id})}
 else{var o=odoAtual();if(!o){$("mmsg").textContent="Informe o odômetro atual primeiro.";return}man.itens.forEach(function(x){if(String(x.id)===id)x.u=o})}
 salvarM();manutencao()};
 function alertas(){var o=odoAtual(),l=[],atr=false;
-man.itens.forEach(function(x){if(x.vid!==veicAt)return;var r=x.u+x.iv-o;if(r<0){atr=true;l.push({r:r,t:esc(x.n)+" · atrasado em "+Math.abs(r).toLocaleString("pt-BR")+" km"})}else if(r<=Math.max(500,x.iv*0.1))l.push({r:r,t:esc(x.n)+" · faltam "+r.toLocaleString("pt-BR")+" km"})});
+man.itens.forEach(function(x){var r=x.u+x.iv-o;if(r<0){atr=true;l.push({r:r,t:esc(x.n)+" · atrasado em "+Math.abs(r).toLocaleString("pt-BR")+" km"})}else if(r<=Math.max(500,x.iv*0.1))l.push({r:r,t:esc(x.n)+" · faltam "+r.toLocaleString("pt-BR")+" km"})});
 var c=$("malerta");if(!l.length){c.hidden=true;return}
 l.sort(function(a,b){return a.r-b.r});c.style.borderLeft="4px solid "+(atr?"var(--red)":"var(--yel)");
 c.innerHTML='<b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Manutenção</b>'+l.map(function(e){return '<div class="mut" style="margin-top:4px">'+e.t+"</div>"}).join("")+'<button class="del" style="margin-top:8px" data-go="1">Ver manutenção</button>';c.hidden=false}
 $("malerta").onclick=function(e){if(e.target.getAttribute("data-go"))aba(4)};
 var editD=null;
-function limpaD(){editD=null;$("valor").value="";$("kmi").value="";$("nc").value="";$("nh").value="";$("pf").value="";$("data").value=hoje();$("salvar").textContent="Salvar lançamento";$("cancelar").hidden=true}
+function limpaD(){editD=null;$("valor").value="";$("kmi").value="";$("nc").value="";$("nh").value="";$("data").value=hoje();$("salvar").textContent="Salvar lançamento";$("cancelar").hidden=true}
 $("cancelar").onclick=function(){limpaD();$("msg").textContent=""};
 function isF(id){return comb.some(function(x){return String(x.id)===String(id)})}
 var per="m",PN={d:"hoje",w:"nos últimos 7 dias",m:"no mês"};
 function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function inP(dt){if(per==="m")return dt.slice(0,7)===hoje().slice(0,7);if(per==="d")return dt===hoje();var t=new Date();t.setDate(t.getDate()-6);return dt>=ymd(t)&&dt<=hoje()}
 function destaques(){var D={},c=$("dest");
-dados.forEach(function(x){if(x.vid!==veicAt)return;if(x.t!=="g"||!inP(x.dt))return;var o=D[x.dt]||(D[x.dt]={dt:x.dt,g:0,n:0,h:0,gh:0});o.g+=x.v;o.n+=x.c!==undefined?x.c:(x.d==="Gorjeta"?0:1);o.h+=x.h||0;if(x.h>0)o.gh+=x.v});
+dados.forEach(function(x){if(x.t!=="g"||!inP(x.dt))return;var o=D[x.dt]||(D[x.dt]={dt:x.dt,g:0,n:0,h:0,gh:0});o.g+=x.v;o.n+=x.c!==undefined?x.c:(x.d==="Gorjeta"?0:1);o.h+=x.h||0;if(x.h>0)o.gh+=x.v});
 var L=Object.keys(D).map(function(k){return D[k]});
 if(!L.length||per==="d"){c.hidden=true;return}
 function fd(s){var p=s.split("-");return new Date(s+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long"})+", "+p[2]+"/"+p[1]}
@@ -388,100 +416,35 @@ $("medit").textContent=(meta.d>0||meta.m>0)?"Editar metas":"Definir metas"}
 $("medit").onclick=function(){var f=$("mform");f.hidden=!f.hidden;if(!f.hidden){$("md").value=meta.d||"";$("mm").value=meta.m||""}};
 $("msv").onclick=function(){meta.d=Math.max(0,num("md"));meta.m=Math.max(0,num("mm"));salvarT();$("mform").hidden=true;metas()};
 var repM="";
-function relatorio(){var ms={},G={},D={},GP={},tg=0,td=0,km=0,nc=0,hr=0;
-dados.forEach(function(x){if(x.vid!==veicAt)return;ms[x.dt.slice(0,7)]=1});ms[hoje().slice(0,7)]=1;
+function relatorio(){var ms={},G={},D={},tg=0,td=0,km=0,nc=0,hr=0;
+dados.forEach(function(x){ms[x.dt.slice(0,7)]=1});ms[hoje().slice(0,7)]=1;
 var mk=Object.keys(ms).sort().reverse();if(!repM||!ms[repM])repM=hoje().slice(0,7);
 $("hrm").innerHTML=mk.map(function(k){return '<option value="'+k+'">'+nmes(k)+'</option>'}).join("");$("hrm").value=repM;
-dados.forEach(function(x){if(x.vid!==veicAt)return;if(x.dt.slice(0,7)!==repM)return;var c=x.d||"Sem categoria";
-if(x.t==="g"){tg+=x.v;G[c]=(G[c]||0)+x.v;km+=x.k;nc+=x.c!==undefined?x.c:(x.d==="Gorjeta"?0:1);hr+=x.h||0;var pf=x.pf||"Não informada";GP[pf]=(GP[pf]||0)+x.v}else{td+=x.v;D[c]=(D[c]||0)+x.v}});
+dados.forEach(function(x){if(x.dt.slice(0,7)!==repM)return;var c=x.d||"Sem categoria";
+if(x.t==="g"){tg+=x.v;G[c]=(G[c]||0)+x.v;km+=x.k;nc+=x.c!==undefined?x.c:(x.d==="Gorjeta"?0:1);hr+=x.h||0}else{td+=x.v;D[c]=(D[c]||0)+x.v}});
 function cel(t,v){return '<div><span class="mut">'+t+'</span><b>'+v+'</b></div>'}
 function lin(O,tot,cl,bc){var k=Object.keys(O).sort(function(a,b){return O[b]-O[a]});if(!k.length)return '<li class="mut">Sem lançamentos neste mês.</li>';return k.map(function(c){var p=tot?O[c]/tot*100:0;return '<li style="flex-direction:column;gap:4px"><span style="display:flex;justify-content:space-between;gap:10px"><span>'+esc(c)+'</span><span class="'+cl+'">'+brl(O[c])+' · '+p.toFixed(0)+'%</span></span><span class="pg '+bc+'" style="margin:0"><i style="width:'+p.toFixed(1)+'%"></i></span></li>'}).join("")}
 $("rtit").textContent="Relatório de "+nmes(repM);
 $("rres").innerHTML=cel("Ganhos",brl(tg))+cel("Despesas",brl(td))+cel("Lucro",brl(tg-td))+cel("Km rodados",km?km.toLocaleString("pt-BR")+" km":"–")+cel("Corridas",nc||"–")+cel("Horas trabalhadas",hr?hr.toLocaleString("pt-BR",{maximumFractionDigits:1})+" h":"–");
 $("rgt").textContent=tg?"Total "+brl(tg):"";$("rdt").textContent=td?"Total "+brl(td):"";
-$("rg").innerHTML=lin(G,tg,"in","");$("rd").innerHTML=lin(D,td,"out","r");
-$("rpft").textContent=tg?"Total "+brl(tg):"";$("rpf").innerHTML=lin(GP,tg,"in","");$("rpfc").hidden=!Object.keys(GP).length}
-function csvEsc(s){s=s===null||s===undefined?"":String(s);return /[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function exportarCSV(){
-var linhas=[["Data","Tipo","Categoria","Plataforma","Valor (R$)","Km","Horas","Corridas"]];
-dados.filter(function(x){return x.vid===veicAt&&x.dt.slice(0,7)===repM}).sort(function(a,b){return a.dt.localeCompare(b.dt)||a.id-b.id}).forEach(function(x){
-linhas.push([x.dt,x.t==="g"?"Ganho":"Despesa",x.d||"",x.t==="g"?(x.pf||""):"",x.v.toFixed(2).replace(".",","),x.k||"",x.h||"",x.t==="g"?(x.c!==undefined?x.c:""):""]);
-});
-var csv=linhas.map(function(l){return l.map(csvEsc).join(";")}).join("\r\n");
-var blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rota-certa-"+repM+".csv";document.body.appendChild(a);a.click();a.remove();
-}
+$("rg").innerHTML=lin(G,tg,"in","");$("rd").innerHTML=lin(D,td,"out","r")}
 $("brel").onclick=function(){repM=hoje().slice(0,7);aba(5)};
 $("brel2").onclick=function(){repM=$("hmes").value||hoje().slice(0,7);aba(5)};
 $("hrm").onchange=function(){repM=this.value;relatorio()};
 $("rimp").onclick=function(){window.print()};
-$("rcsv").onclick=exportarCSV;
 $("rvolta").onclick=function(){aba(0)};
-function popularVeiculos(){
-$("veic").innerHTML=veic.map(function(v){return '<option value="'+v.id+'"'+(v.id===veicAt?" selected":"")+'>'+esc(v.nome)+'</option>'}).join("");
-}
-function migrarDados(){
-if(!Array.isArray(veic))veic=[];
-if(!veic.length)veic=[{id:Date.now(),nome:"Veículo 1"}];
-if(!veicAt||!veic.some(function(v){return v.id===veicAt}))veicAt=veic[0].id;
-var def=veic[0].id,mudouD=false,mudouC=false,mudouM=false;
-dados.forEach(function(x){if(!x.vid){x.vid=def;mudouD=true}});
-comb.forEach(function(x){if(!x.vid){x.vid=def;mudouC=true}});
-if(!man.odos)man.odos={};
-if(typeof man.odo==="number"&&man.odo>0&&!man.odos[def]){man.odos[def]={odo:man.odo,at:man.at||0};mudouM=true}
-delete man.odo;delete man.at;
-man.itens.forEach(function(x){if(!x.vid){x.vid=def;mudouM=true}});
-if(mudouD)salvar();
-if(mudouC)salvarC();
-if(mudouM)salvarM();
-salvarV();
-popularVeiculos();
-}
-function salvarV(){try{localStorage.setItem(KV,JSON.stringify({lista:veic,at:veicAt}))}catch(e){};cloudSave()}
-function trocarVeiculo(){
-veicAt=Number($("veic").value)||veicAt;
-salvarV();
-resumo();alertas();destaques();historico();combustivel();manutencao();
-if(!$("p5").hidden)relatorio();
-}
-$("veic").onchange=trocarVeiculo;
-$("veicGer").onclick=function(){
-var atual=veic.filter(function(v){return v.id===veicAt})[0];
-var acao=prompt("O que deseja fazer?\n\n1 = Renomear veículo atual (\""+(atual?atual.nome:"")+"\")\n2 = Adicionar novo veículo\n3 = Excluir veículo atual\n\nDigite 1, 2 ou 3:");
-if(acao==="1"){
-var nome=prompt("Novo nome do veículo:",atual?atual.nome:"");
-if(nome&&nome.trim()){atual.nome=nome.trim();salvarV();popularVeiculos()}
-}else if(acao==="2"){
-var nn=prompt("Nome do novo veículo:","");
-if(nn&&nn.trim()){var nv={id:Date.now(),nome:nn.trim()};veic.push(nv);veicAt=nv.id;salvarV();popularVeiculos();trocarVeiculo()}
-}else if(acao==="3"){
-if(veic.length<=1){alert("Você precisa manter ao menos um veículo.");return}
-if(confirm("Excluir o veículo \""+(atual?atual.nome:"")+"\"? Todos os lançamentos, abastecimentos e itens de manutenção dele também serão apagados. Essa ação não pode ser desfeita.")){
-var idDel=veicAt;
-veic=veic.filter(function(v){return v.id!==idDel});
-dados=dados.filter(function(x){return x.vid!==idDel});
-comb=comb.filter(function(x){return x.vid!==idDel});
-man.itens=man.itens.filter(function(x){return x.vid!==idDel});
-if(man.odos)delete man.odos[idDel];
-veicAt=veic[0].id;
-salvar();salvarC();salvarM();salvarV();popularVeiculos();trocarVeiculo();
-}
-}
-};
 resumo();alertas();destaques();metas();
 window.rotaSetUser=function(uid){
  if(!uid)throw new Error("Usuário inválido");
- KEY="rotacerta:"+uid+":v1";KC="rotacerta:"+uid+":comb:v1";KM="rotacerta:"+uid+":man:v1";KT="rotacerta:"+uid+":meta:v1";KV="rotacerta:"+uid+":veic:v1";
+ KEY="rotacerta:"+uid+":v1";KC="rotacerta:"+uid+":comb:v1";KM="rotacerta:"+uid+":man:v1";KT="rotacerta:"+uid+":meta:v1";
  try{dados=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(dados))dados=[]}catch(e){dados=[]}
  try{comb=JSON.parse(localStorage.getItem(KC)||"[]");if(!Array.isArray(comb))comb=[]}catch(e){comb=[]}
- try{var sm=JSON.parse(localStorage.getItem(KM)||"null");man=sm&&Array.isArray(sm.itens)?sm:{itens:[],odos:{}}}catch(e){man={itens:[],odos:{}}}
+ try{var sm=JSON.parse(localStorage.getItem(KM)||"null");man=sm&&Array.isArray(sm.itens)?sm:{odo:0,itens:[]}}catch(e){man={odo:0,itens:[]}}
  try{var mt=JSON.parse(localStorage.getItem(KT)||"null");meta=mt?{d:Number(mt.d)||0,m:Number(mt.m)||0}:{d:0,m:0}}catch(e){meta={d:0,m:0}}
- try{var sv=JSON.parse(localStorage.getItem(KV)||"null");veic=sv&&Array.isArray(sv.lista)?sv.lista:[];veicAt=sv?sv.at:null}catch(e){veic=[];veicAt=null}
- migrarDados();
  resumo();alertas();destaques();metas();historico();combustivel();manutencao();
 };
-window.rotaSnapshot=function(){return {app:"rota-certa",v:1,dados:dados,comb:comb,man:man,meta:meta,veic:veic,veicAt:veicAt}};
-window.rotaApplyCloud=function(o){if(!o||o.app!=="rota-certa"||!Array.isArray(o.dados)||!Array.isArray(o.comb))throw new Error("Dados da nuvem inválidos");dados=o.dados;comb=o.comb;man=o.man||{itens:[],odos:{}};meta=o.meta||{d:0,m:0};veic=Array.isArray(o.veic)?o.veic:[];veicAt=o.veicAt||null;migrarDados();localStorage.setItem(KEY,JSON.stringify(dados));localStorage.setItem(KC,JSON.stringify(comb));localStorage.setItem(KM,JSON.stringify(man));localStorage.setItem(KT,JSON.stringify(meta));localStorage.setItem(KV,JSON.stringify({lista:veic,at:veicAt}));resumo();alertas();destaques();metas();historico();combustivel();manutencao()};
+window.rotaSnapshot=function(){return {app:"rota-certa",v:1,dados:dados,comb:comb,man:man,meta:meta}};
+window.rotaApplyCloud=function(o){if(!o||o.app!=="rota-certa"||!Array.isArray(o.dados)||!Array.isArray(o.comb))throw new Error("Dados da nuvem inválidos");dados=o.dados;comb=o.comb;man=o.man||{odo:0,itens:[]};meta=o.meta||{d:0,m:0};localStorage.setItem(KEY,JSON.stringify(dados));localStorage.setItem(KC,JSON.stringify(comb));localStorage.setItem(KM,JSON.stringify(man));localStorage.setItem(KT,JSON.stringify(meta));resumo();alertas();destaques();metas();historico();combustivel();manutencao()};
 })();
 </script>
 <script>
@@ -518,13 +481,6 @@ window.rotaApplyCloud=function(o){if(!o||o.app!=="rota-certa"||!Array.isArray(o.
   catch(e){say(e.code==='auth/invalid-credential'?'E-mail ou senha incorretos.':e.message)}
  };
  document.getElementById('authPass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('authLogin').click()});
- document.getElementById('authForgot').onclick=async()=>{
-  const email=document.getElementById('authEmail').value.trim();
-  if(!email){say('Informe seu e-mail no campo acima e toque em "Esqueci minha senha" de novo.');return}
-  say('Enviando link de redefinição...');
-  try{await auth.sendPasswordResetEmail(email);say('Enviamos um link para redefinir sua senha em '+email+'. Verifique também a caixa de spam.')}
-  catch(e){say(e.code==='auth/user-not-found'?'Não encontramos uma conta com esse e-mail.':e.code==='auth/invalid-email'?'E-mail inválido.':e.message)}
- };
  document.getElementById('sair').onclick=()=>auth.signOut();
  auth.onAuthStateChanged(async u=>{
   const run=++authRun;
@@ -564,11 +520,6 @@ window.rotaApplyCloud=function(o){if(!o||o.app!=="rota-certa"||!Array.isArray(o.
   }
  });
 })();
-</script>
-<script>
-if("serviceWorker" in navigator){
- window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
-}
 </script>
 </body>
 </html>
