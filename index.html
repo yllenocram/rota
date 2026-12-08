@@ -48,92 +48,6 @@ li:last-child{border:0}
 .sec{background:var(--card);border:1px solid var(--yel);color:var(--ink);margin-bottom:14px}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root,:root[data-theme]{--bg:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#bbb;--grn:#0a7a55;--red:#b3261e}html,body{background:#fff!important}body{padding:0;max-width:none;min-height:0}.tabs,#fab,.noprint,.road,#tema,.rodape{display:none!important}.card{box-shadow:none;break-inside:avoid}}
 [hidden]{display:none!important}
-
-/* Ajustes de responsividade mobile — sem alterar a lógica JavaScript */
-@media (max-width:600px){
-  html,body{width:100%;max-width:100%;overflow-x:hidden}
-  body{padding:12px 12px calc(112px + env(safe-area-inset-bottom,0px));}
-  .tabs{
-    left:8px;right:8px;bottom:env(safe-area-inset-bottom,0px);
-    width:auto;max-width:none;margin:0;padding:6px 4px;
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
-    border-radius:16px 16px 0 0;
-    border-bottom:0;box-shadow:0 -5px 22px rgba(0,0,0,.22);
-  }
-  .tabs button{
-    min-width:0;min-height:56px;height:56px;padding:5px 1px;
-    justify-content:center;gap:3px;border-radius:11px;
-    font-size:10px;line-height:1.1;white-space:normal;
-  }
-  .tabs svg{width:22px;height:22px;flex:0 0 22px}
-  .tabs button span{display:block;max-width:100%;overflow-wrap:anywhere}
-  .card{width:100%;min-width:0;padding:15px;margin-bottom:12px;border-radius:15px}
-  .grid,.row2{grid-template-columns:minmax(0,1fr);gap:10px}
-  .grid div{min-width:0}
-  .grid b{font-size:23px;overflow-wrap:anywhere}
-  .big{font-size:clamp(40px,11vw,52px);overflow-wrap:anywhere}
-  input,select,textarea{max-width:100%;min-width:0;font-size:16px}
-  .go{min-height:50px}
-  li{min-width:0;overflow-wrap:anywhere}
-  li>span{min-width:0;max-width:100%}
-  #fab{bottom:calc(78px + env(safe-area-inset-bottom,0px));right:14px;width:54px;height:54px}
-  .rodape{padding-bottom:10px}
-}
-@media (max-width:360px){
-  body{padding-left:10px;padding-right:10px}
-  .tabs{left:5px;right:5px;padding-left:2px;padding-right:2px}
-  .tabs button{font-size:9px}
-  .tabs svg{width:20px;height:20px;flex-basis:20px}
-}
-:root[data-theme="dark"]{
-  --bg:#08121a;--card:#142832;--ink:#f7fafc;--mut:#b5c5cd;
-  --line:#36515f;--grn:#62e0b1;--red:#ff9180;
-}
-:root[data-theme="light"]{
-  --bg:#f1f4f6;--card:#ffffff;--ink:#172b36;--mut:#526873;
-  --line:#c5d1d8;--grn:#08734f;--red:#b52d22;
-}
-@media (max-width:600px){
-  .tabs button[aria-selected="true"]{background:var(--yel);color:#17262e}
-  .tabs button:focus-visible{outline-offset:-2px}
-}
-
-/* ROTA CERTA — acabamento visual premium (camada CSS; lógica preservada) */
-:root{--bg:#081722;--card:#142b38;--ink:#f4f7f9;--mut:#a8bac4;--line:#2b4655;--yel:#f5b800;--grn:#62e0b1;--red:#ff9180;--surface-raised:#193542}
-:root[data-theme="light"]{--bg:#f1f4f6;--card:#fff;--ink:#172b36;--mut:#526873;--line:#d5e0e5;--grn:#08734f;--red:#b52d22;--surface-raised:#e8eff2}
-body{transition:background .2s ease,color .2s ease}
-.top{padding:8px 2px 12px}.top h1{letter-spacing:-.045em}.brand .mut{letter-spacing:.02em}
-#tema,#sair{min-height:44px;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease}
-#tema:hover,#sair:hover{border-color:var(--yel);transform:translateY(-1px)}
-.road{height:7px;margin-bottom:20px;box-shadow:0 2px 12px #f5b80022}
-.card{border-radius:20px;padding:20px;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--card) 90%,var(--surface-raised)));border-color:var(--line);box-shadow:0 12px 30px rgba(0,0,0,.13);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
-.card:focus-within{border-color:color-mix(in srgb,var(--yel) 55%,var(--line))}
-.big{font-size:clamp(40px,7vw,54px);letter-spacing:-.055em}.grid{gap:16px 22px}.grid div{border-top-color:var(--line)}.grid b{letter-spacing:-.025em}
-label{letter-spacing:.005em}
-input,select,textarea{border-radius:12px;min-height:50px;transition:border-color .16s ease,box-shadow .16s ease}
-input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--yel) 55%,var(--line))}
-input:focus,select:focus,textarea:focus{border-color:var(--yel);box-shadow:0 0 0 3px #f5b80020;outline:0}
-.go{min-height:52px;border-radius:13px;cursor:pointer;box-shadow:0 5px 14px #00000016;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
-.go:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 8px 18px #00000020}.go:active{transform:translateY(0)}
-.del{cursor:pointer;border-radius:8px}li{padding:13px 2px;border-bottom-color:var(--line)}.bars i{border-radius:7px 7px 2px 2px}
-.tabs{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.tabs button{cursor:pointer;transition:background .16s ease,color .16s ease,transform .16s ease}.tabs button:active{transform:scale(.96)}
-.tabs button[aria-selected="true"]{box-shadow:0 3px 10px #f5b80035}
-#fab{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}#fab:hover{transform:translateY(-3px);box-shadow:0 8px 22px #0005}
-.sec{border-color:var(--line)}.rodape{border-top-color:var(--line)}
-@media (min-width:900px){
- body{max-width:1120px;padding:28px 30px 125px}
- .tabs{max-width:660px;left:50%;right:auto;transform:translateX(-50%);bottom:18px}
- #fab{right:max(28px,calc(50vw - 530px));bottom:105px}
- #p0{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
- #p0>.card,#p0>.go{margin:0;min-width:0}
- #p0>.card:nth-of-type(2),#p0>.card:nth-of-type(3),#p0>.card:nth-of-type(4),#p0>.card:nth-of-type(5){grid-column:1 / -1}
- #p1,#p2,#p3,#p4,#p5{max-width:850px;margin-inline:auto}
- #p1 .card,#p2 .card,#p3 .card,#p4 .card,#p5 .card{padding:24px}
-}
-@media (max-width:600px){.top{gap:8px;margin-top:2px}.top h1{font-size:24px}.card{padding:17px}.tabs{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.tabs button[aria-selected="true"]{box-shadow:0 3px 10px #f5b80030}#fab{box-shadow:0 8px 22px #0005}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -154,7 +68,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--yel);box-shadow:0 0 0
 <header class="top"><svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b705"/><path d="M12 28 L15 5 H17 L20 28Z" fill="#17262e"/><path d="M16 8v4M16 15v4M16 22v3" stroke="#f2b705" stroke-width="1.6"/></svg><div class="brand"><h1>Rota Certa</h1><span class="mut">Gestão do motorista</span></div><button id="tema" aria-label="Alternar tema claro e escuro">Tema</button><button id="sair" style="padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 14px Archivo,sans-serif">Sair</button></header><div id="syncStatus" class="mut" style="font-size:12px;margin:-8px 0 12px">Conectando...</div>
 <div class="tabs" role="tablist">
 <button role="tab" id="t0" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg><span>Resumo</span></button>
-<button role="tab" id="t1" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Lançar</span></button>
+<button role="tab" id="t1" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Lançar</span></button>
 <button role="tab" id="t3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M14 9h2l3 3v6a1.5 1.5 0 0 1-3 0v-3h-2M7 8h5"/></svg><span>Combustível</span></button>
 <button role="tab" id="t4" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7 7.3 20l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Manutenção</span></button>
 <button role="tab" id="t2" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Histórico</span></button>
